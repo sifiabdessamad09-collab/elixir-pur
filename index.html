@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Élixir Pur — Parfums livrés au Maroc</title>
+<meta name="description" content="Élixir Pur : parfums d’exception, commande simple sur WhatsApp, paiement à la livraison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1a1e;--bg2:#13262b;--tx:#efe9de;--mut:#9fb0b0;--gold:#d9a050;--line:#2a4046;--glass:#1c3b42;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f2ede4;--bg2:#e8e1d4;--tx:#16262a;--mut:#5b6b6b;--gold:#a8691a;--line:#cfc6b4;--glass:#cfe0e0;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#0d1a1e;--bg2:#13262b;--tx:#efe9de;--mut:#9fb0b0;--gold:#d9a050;--line:#2a4046;--glass:#1c3b42}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font:300 16px/1.6 Jost,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3,.logo{font-family:"Bodoni Moda",Georgia,serif;font-weight:400}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-size:1.45rem;letter-spacing:.04em;text-decoration:none;color:var(--tx)}
+nav{display:flex;gap:26px;align-items:center}
+nav a,nav button{color:var(--tx);text-decoration:none;font:400 .95rem Jost,sans-serif;background:none;border:0;cursor:pointer}
+nav a:hover,nav button:hover{color:var(--gold)}
+.cartbtn{border:1px solid var(--gold)!important;padding:7px 16px;border-radius:99px}
+@media(max-width:640px){nav a{display:none}}
+.hero{min-height:88vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:4vw;padding:6vh 5vw}
+.hero h1{font-size:clamp(2.8rem,7vw,5.8rem);line-height:1.02;letter-spacing:-.01em}
+.hero h1 i{color:var(--gold)}
+.hero p{max-width:44ch;color:var(--mut);margin:22px 0 30px;font-size:1.08rem}
+.ar{font-size:.95rem;color:var(--gold);margin-bottom:10px}
+.btn{display:inline-block;background:var(--gold);color:#1a1206;padding:14px 30px;border-radius:99px;text-decoration:none;font-weight:500;border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn:hover{filter:brightness(1.1)}
+.stage{display:grid;place-items:center}
+.stage svg{width:min(380px,80%);height:auto;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 40px 50px rgba(0,0,0,.35))}
+@keyframes float{50%{transform:translateY(-14px) rotate(1.2deg)}}
+.wave{animation:slosh 4s ease-in-out infinite alternate}
+@keyframes slosh{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.mist circle{fill:var(--gold);opacity:0;animation:mist 5s ease-out infinite}
+.mist circle:nth-child(2){animation-delay:1.6s}.mist circle:nth-child(3){animation-delay:3.2s}
+@keyframes mist{0%{opacity:.5;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(26px,-60px) scale(2)}}
+@media(max-width:780px){.hero{grid-template-columns:1fr;text-align:left}.stage{order:-1}.stage svg{width:min(240px,60%)}}
+.strip{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:18px 5vw;border-block:1px solid var(--line);background:var(--bg2);color:var(--mut);font-size:.92rem}
+section{padding:9vh 5vw}
+h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:30px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px;align-items:center}
+.chip{border:1px solid var(--line);background:none;color:var(--tx);padding:8px 18px;border-radius:99px;font:400 .92rem Jost,sans-serif;cursor:pointer}
+.chip.on{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+select{margin-left:auto;background:var(--bg2);color:var(--tx);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:26px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.card .vis{aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,var(--glass),transparent 70%)}
+.card .vis svg{width:52%;transition:transform .5s;filter:drop-shadow(0 14px 14px rgba(0,0,0,.35))}
+.card:hover .vis svg{transform:scale(1.08) rotate(-3deg)}
+.card .info{padding:18px 20px 22px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:1.25rem}
+.notes{color:var(--mut);font-size:.9rem;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.price{font:600 1.15rem "Bodoni Moda",serif}
+.add{background:none;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:7px 16px;cursor:pointer;font:400 .9rem Jost,sans-serif}
+.add:hover{background:var(--gold);color:#1a1206}
+.about{background:var(--bg2);display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.about p{color:var(--mut);max-width:52ch;margin-top:14px}
+.pillars{display:grid;gap:20px}
+.pillars div{border-left:2px solid var(--gold);padding-left:18px}
+.pillars b{font:400 1.2rem "Bodoni Moda",serif}
+@media(max-width:780px){.about{grid-template-columns:1fr}}
+footer{padding:7vh 5vw 5vh;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;border-top:1px solid var(--line);color:var(--mut)}
+footer a{color:var(--gold)}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.3s;z-index:40}
+.shade.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:50;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top,0px)) 22px calc(20px + env(safe-area-inset-bottom,0px))}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.dh button{background:none;border:0;color:var(--tx);font-size:1.4rem;cursor:pointer}
+.items{flex:1;overflow:auto}
+.it{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.qty{display:flex;gap:8px;align-items:center}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--tx);cursor:pointer}
+.tot{padding:14px 0;display:grid;gap:4px}
+.tot div{display:flex;justify-content:space-between}
+.tot .g{font-size:1.15rem;color:var(--gold)}
+.hint{color:var(--mut);font-size:.88rem}
+form{display:none;gap:10px;margin-top:10px}
+form.on{display:grid}
+input,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--tx);border-radius:6px;padding:11px;font:inherit}
+input:focus,textarea:focus,button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.empty{color:var(--mut);padding:30px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#accueil">Élixir Pur</a>
+  <nav><a href="#collection">Collection</a><a href="#maison">La maison</a><a href="#contact">Contact</a><button class="cartbtn" id="open">Panier (<span id="n">0</span>)</button></nav>
+</header>
+
+<main id="accueil">
+<div class="hero">
+  <div>
+    <div class="ar">عطور راقية، توصيل حتى لباب الدار</div>
+    <h1>Le parfum, <i>sans détour.</i></h1>
+    <p>Des fragrances composées avec peu de notes et beaucoup de caractère. Choisissez votre flacon, validez, et la commande part sur WhatsApp.</p>
+    <a class="btn" href="#collection">Découvrir la collection</a>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <svg viewBox="0 0 240 340">
+      <defs><clipPath id="cl"><rect x="40" y="110" width="160" height="200" rx="14"/></clipPath>
+      <linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c27a"/><stop offset="1" stop-color="#b8741f"/></linearGradient></defs>
+      <rect x="40" y="110" width="160" height="200" rx="14" fill="var(--glass)" opacity=".7"/>
+      <g clip-path="url(#cl)"><g class="wave"><path d="M0 170 Q40 155 80 170 T160 170 T240 170 T320 170 V330 H0Z" fill="url(#lq)"/></g></g>
+      <rect x="40" y="110" width="160" height="200" rx="14" fill="none" stroke="var(--tx)" stroke-opacity=".5" stroke-width="2"/>
+      <rect x="92" y="62" width="56" height="48" rx="4" fill="var(--gold)"/>
+      <rect x="104" y="30" width="32" height="32" rx="6" fill="var(--tx)" opacity=".9"/>
+      <rect x="70" y="205" width="100" height="60" rx="3" fill="none" stroke="var(--tx)" stroke-opacity=".7"/>
+      <text x="120" y="241" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="17" fill="var(--tx)">Élixir Pur</text>
+      <g class="mist"><circle cx="150" cy="40" r="6"/><circle cx="160" cy="55" r="5"/><circle cx="145" cy="62" r="4"/></g>
+    </svg>
+  </div>
+</div>
+<div class="strip"><span>Livraison partout au Maroc</span><span>Paiement à la livraison</span><span>Livraison offerte dès 500 DH</span><span>Décantés 10 ml dès 70 DH</span></div>
+
+<section id="collection">
+  <h2>La collection</h2>
+  <p class="sub">Huit parfums en 100 ml, des décantés de 10 ml pour tester, et des packs découverte à prix doux.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="about" id="maison">
+  <div><h2>Pur, comme son nom l’indique</h2><p>Chez Élixir Pur, chaque parfum repose sur quelques matières nobles — oud, rose, ambre, musc blanc — sans remplissage. Résultat : une tenue longue et un sillage net.</p></div>
+  <div class="pillars">
+    <div><b>Notes nettes</b><p class="hint">Trois à cinq matières par parfum, jamais plus.</p></div>
+    <div><b>Tenue 8 à 10 heures</b><p class="hint">Concentration eau de parfum à 18 %.</p></div>
+    <div><b>Commande en un message</b><p class="hint">Le panier vous envoie sur WhatsApp, prêt à valider.</p></div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div><div class="logo">Élixir Pur</div><div>Parfums livrés partout au Maroc</div></div>
+  <div><a href="https://wa.me/212643880485" id="wa">WhatsApp · 06 43 88 04 85</a><br>© 2026 Élixir Pur</div>
+</footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Panier">
+  <div class="dh"><h3>Mon panier</h3><button id="close" aria-label="Fermer le panier">✕</button></div>
+  <div class="items" id="items"></div>
+  <div class="tot"><div><span>Sous-total</span><span id="sub">0 DH</span></div><div><span>Livraison</span><span id="ship">0 DH</span></div><div class="g"><span>Total</span><span id="tot">0 DH</span></div><div class="hint" id="hint"></div></div>
+  <form id="form">
+    <input id="fn" placeholder="Nom complet" required autocomplete="name">
+    <input id="ft" placeholder="Téléphone" required inputmode="tel" autocomplete="tel">
+    <input id="fv" placeholder="Ville" required autocomplete="address-level2">
+    <textarea id="fa" rows="2" placeholder="Adresse de livraison" required></textarea>
+    <button class="btn" type="submit">Envoyer ma commande sur WhatsApp</button>
+  </form>
+  <button class="btn" id="go" style="margin-top:8px">Commander</button>
+</aside>
+
+<script>
+var WA="212643880485",FREE=500,SHIP=30;
+var P=[
+{n:"Oud Nuit",c:"100 ml",g:"Mixte",no:"Oud, safran, cuir",p:690,o:820,l:"#c98a2e",k:"#2b1a0c"},
+{n:"Rose Safran",c:"100 ml",g:"Femme",no:"Rose de Damas, safran, musc",p:520,l:"#e6a1a6",k:"#4a1f2a"},
+{n:"Ambre Sahara",c:"100 ml",g:"Mixte",no:"Ambre, vanille, cèdre",p:560,l:"#e0a554",k:"#3a2410"},
+{n:"Cèdre Atlas",c:"100 ml",g:"Homme",no:"Cèdre, bergamote, poivre",p:480,l:"#8fb59a",k:"#10281d"},
+{n:"Musc Blanc",c:"100 ml",g:"Femme",no:"Musc, fleur d’oranger, iris",p:450,l:"#e8e0cf",k:"#2a2f33"},
+{n:"Noir Épicé",c:"100 ml",g:"Homme",no:"Cardamome, tabac, vétiver",p:520,l:"#7c5a8c",k:"#1a1022"},
+{n:"Oud Royal",c:"100 ml",g:"Mixte",no:"Oud ancien, rose, ambre gris",p:890,l:"#b0452f",k:"#2a0f0a"},
+{n:"Thé à la Menthe",c:"100 ml",g:"Mixte",no:"Menthe fraîche, thé vert, fleur d’oranger",p:420,l:"#9fd3a0",k:"#12301c"},
+{n:"Oud Nuit · 10 ml",c:"10 ml",g:"Mixte",no:"Décanté pour tester avant le grand flacon",p:80,l:"#c98a2e",k:"#2b1a0c"},
+{n:"Ambre Sahara · 10 ml",c:"10 ml",g:"Mixte",no:"Décanté pour tester avant le grand flacon",p:75,l:"#e0a554",k:"#3a2410"},
+{n:"Rose Safran · 10 ml",c:"10 ml",g:"Femme",no:"Décanté pour tester avant le grand flacon",p:70,l:"#e6a1a6",k:"#4a1f2a"},
+{n:"Cèdre Atlas · 10 ml",c:"10 ml",g:"Homme",no:"Décanté pour tester avant le grand flacon",p:70,l:"#8fb59a",k:"#10281d"},
+{n:"Pack Découverte Homme",c:"Packs",g:"Homme",no:"3 décantés de 10 ml : Cèdre Atlas, Noir Épicé, Oud Nuit",p:190,o:230,l:"#8fb59a",k:"#10281d"},
+{n:"Pack Découverte Femme",c:"Packs",g:"Femme",no:"3 décantés de 10 ml : Rose Safran, Musc Blanc, Ambre Sahara",p:190,o:225,l:"#e6a1a6",k:"#4a1f2a"}];
+var cart={},cat="Tous",sort="0";
+var bn=0,SH=['M16 54a8 8 0 0 1 8-8h52a8 8 0 0 1 8 8v78a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z','M22 72a28 26 0 0 1 56 0v42a26 26 0 0 1-26 26h-4a26 26 0 0 1-26-26z','M32 46h36l12 22v62a10 10 0 0 1-10 10H30a10 10 0 0 1-10-10V68z'];
+function bottle(l,k,s){s=(s||0)%3;var i='b'+(bn++),d=SH[s],y=68+s*5;return `<svg viewBox='0 0 100 150'><defs><linearGradient id='${i}g' x1='0' x2='1'><stop offset='0' stop-color='${l}'/><stop offset='.55' stop-color='${l}' stop-opacity='.85'/><stop offset='1' stop-color='${k}'/></linearGradient><linearGradient id='${i}m' x1='0' x2='1'><stop offset='0' stop-color='#8a5a1a'/><stop offset='.35' stop-color='#f3d08a'/><stop offset='1' stop-color='#9a6a22'/></linearGradient><clipPath id='${i}c'><path d='${d}'/></clipPath></defs><path d='${d}' fill='${k}' fill-opacity='.55' stroke='var(--tx)' stroke-opacity='.45' stroke-width='1.4'/><g clip-path='url(#${i}c)'><rect x='0' y='${y}' width='100' height='90' fill='url(#${i}g)'/><ellipse cx='50' cy='${y}' rx='40' ry='2.5' fill='#fff' opacity='.35'/><rect x='24' y='40' width='7' height='100' fill='#fff' opacity='.2'/><rect x='70' y='60' width='3' height='80' fill='#fff' opacity='.12'/></g><rect x='41' y='26' width='18' height='22' fill='url(#${i}m)'/><rect x='36' y='5' width='28' height='23' rx='4' fill='url(#${i}m)'/><rect x='37' y='96' width='26' height='24' fill='none' stroke='#fff' stroke-opacity='.7' stroke-width='.7'/><text x='50' y='110' text-anchor='middle' font-family='Bodoni Moda,serif' font-size='4.6' fill='#fff'>Élixir Pur</text></svg>`}
+function fmt(x){return x.toLocaleString("fr-FR")+" DH"}
+function render(){
+  var cats=["Tous","100 ml","10 ml","Packs","Femme","Homme"];
+  document.getElementById("filters").innerHTML=cats.map(function(c){return '<button class="chip'+(c===cat?' on':'')+'" data-c="'+c+'">'+c+'</button>'}).join("")+'<select id="sort" aria-label="Trier"><option value="0">Notre sélection</option><option value="1">Prix croissant</option><option value="2">Prix décroissant</option></select>';
+  var s=document.getElementById("sort");s.value=sort;
+  var list=P.map(function(x,i){x.i=i;return x}).filter(function(x){return cat==="Tous"||x.c===cat||x.g===cat});
+  if(sort==="1")list.sort(function(a,b){return a.p-b.p});if(sort==="2")list.sort(function(a,b){return b.p-a.p});
+  document.getElementById("grid").innerHTML=list.map(function(x){return '<article class="card"><div class="vis">'+(x.c==="Packs"?[0,1,2].map(function(j){return bottle(x.l,x.k,j).replace('<svg ','<svg style="width:27%" ')}).join(""):x.c==="10 ml"?bottle(x.l,x.k,x.i).replace('<svg ','<svg style="width:30%" '):bottle(x.l,x.k,x.i))+'</div><div class="info"><h3>'+x.n+'</h3><div class="notes">'+x.no+'</div><div class="row"><span class="price">'+(x.o?'<s class="hint">'+x.o+'</s> ':'')+fmt(x.p)+'</span><button class="add" data-i="'+x.i+'">Ajouter</button></div></div></article>'}).join("");
+}
+function upd(){
+  var sub=0,n=0,h="";
+  Object.keys(cart).forEach(function(i){var q=cart[i];sub+=P[i].p*q;n+=q;
+    h+='<div class="it"><div><b>'+P[i].n+'</b><div class="hint">'+fmt(P[i].p)+'</div></div><div class="qty"><button data-m="'+i+'" aria-label="Moins">−</button><span>'+q+'</span><button data-a="'+i+'" aria-label="Plus">+</button></div></div>'});
+  var sh=n===0?0:(sub>=FREE?0:SHIP);
+  document.getElementById("items").innerHTML=h||'<div class="empty">Votre panier est vide. Ajoutez un parfum pour commencer.</div>';
+  document.getElementById("n").textContent=n;
+  document.getElementById("sub").textContent=fmt(sub);
+  document.getElementById("ship").textContent=sh?fmt(sh):"Offerte";
+  document.getElementById("tot").textContent=fmt(sub+sh);
+  document.getElementById("hint").textContent=n&&sub<FREE?"Plus que "+fmt(FREE-sub)+" pour la livraison offerte.":"";
+  document.getElementById("go").style.display=n?"":"none";
+  if(!n)document.getElementById("form").classList.remove("on");
+}
+function drawer(o){document.getElementById("drawer").classList.toggle("on",o);document.getElementById("shade").classList.toggle("on",o)}
+document.addEventListener("click",function(e){
+  var t=e.target;
+  if(t.dataset.c){cat=t.dataset.c;render()}
+  if(t.dataset.i!==undefined&&t.classList.contains("add")){cart[t.dataset.i]=(cart[t.dataset.i]||0)+1;upd();t.textContent="Ajouté ✓";setTimeout(function(){t.textContent="Ajouter"},900)}
+  if(t.dataset.a){cart[t.dataset.a]++;upd()}
+  if(t.dataset.m){if(--cart[t.dataset.m]<=0)delete cart[t.dataset.m];upd()}
+  if(t.id==="open")drawer(true);
+  if(t.id==="close"||t.id==="shade")drawer(false);
+  if(t.id==="go"){document.getElementById("form").classList.add("on");t.style.display="none"}
+});
+document.addEventListener("change",function(e){if(e.target.id==="sort"){sort=e.target.value;render()}});
+document.getElementById("form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var sub=0,l=[];Object.keys(cart).forEach(function(i){sub+=P[i].p*cart[i];l.push("• "+cart[i]+" × "+P[i].n+" — "+fmt(P[i].p*cart[i]))});
+  var sh=sub>=FREE?0:SHIP;
+  var m="Bonjour Élixir Pur, je souhaite commander :\n"+l.join("\n")+"\n\nSous-total : "+fmt(sub)+"\nLivraison : "+(sh?fmt(sh):"offerte")+"\nTotal : "+fmt(sub+sh)+"\n\nNom : "+fn.value+"\nTéléphone : "+ft.value+"\nVille : "+fv.value+"\nAdresse : "+fa.value+"\nPaiement à la livraison.";
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank");
+});
+render();upd();
+</script>
+</body>
+</html>
