@@ -4,7 +4,7 @@ Boutique vitrine statique. Les prix, formats, stocks et références affichés n
 
 ## Catalogue, médias et validations
 
-Les images produits distantes ont été retirées. `assets/images/` contient les visuels de marque fournis et un visuel générique local en attendant des photos produits officielles ou autorisées. Aucun visuel spécifique de flacon n’est présenté comme authentique.
+Les 12 références ont maintenant un visuel de flacon associé à leur fiche. Les photos ont été reliées depuis les pages officielles des maisons; les fichiers Afnan et Kayali sont enregistrés dans `assets/images/`. Les autres images chargent depuis les CDN officiels. Sources et correspondances : [`assets/images/SOURCES.md`](assets/images/SOURCES.md). Un visuel générique local sert de secours si une source officielle ne répond pas.
 
 Les notes de quelques références ont été réduites aux éléments retrouvés dans les pages officielles consultées. Les genres Homme/Mixte sont affichés uniquement pour les références vérifiées; les autres restent « À classer ». Disponibilité et stock restent à confirmer. Les prix existants sont conservés sans modification; des écarts relevés entre tarifs locaux et informations publiques nécessitent validation par le propriétaire.
 
@@ -20,4 +20,4 @@ Les articles sont indexés par `productId|format`, ce qui permet de garder deux 
 
 ## Publication
 
-La version V2.1 est publiée sur GitHub Pages : https://sifiabdessamad09-collab.github.io/elixir-pur/ . Le déploiement a été vérifié le 2 décembre 2026.
+Toute modification du site publié nécessite une autorisation explicite du propriétaire.
