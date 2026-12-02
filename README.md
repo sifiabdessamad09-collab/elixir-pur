@@ -20,4 +20,4 @@ Les articles sont indexés par `productId|format`, ce qui permet de garder deux 
 
 ## Publication
 
-Aucun déploiement n’a été effectué dans ce travail. Le site GitHub Pages reste inchangé jusqu’à autorisation explicite.
+La version V2.1 est publiée sur GitHub Pages : https://sifiabdessamad09-collab.github.io/elixir-pur/ . Le déploiement a été vérifié le 2 décembre 2026.
