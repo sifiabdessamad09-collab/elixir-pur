@@ -1,19 +1,23 @@
-# Élixir Pur · Version 2.0
+# Élixir Pur · Audit V2.1
 
-Boutique vitrine de parfums au Maroc. La page principale présente une sélection de 12 parfums avec photos, notes et choix de formats 5, 10 et 20 ml. La commande est préparée via WhatsApp.
+Boutique vitrine statique. Les prix, formats, stocks et références affichés ne sont pas une confirmation commerciale et doivent être validés avant commande.
+
+## Catalogue, médias et validations
+
+Les images produits distantes ont été retirées. `assets/images/` contient les visuels de marque fournis et un visuel générique local en attendant des photos produits officielles ou autorisées. Aucun visuel spécifique de flacon n’est présenté comme authentique.
+
+Les notes de quelques références ont été réduites aux éléments retrouvés dans les pages officielles consultées. Les genres Homme/Mixte sont affichés uniquement pour les références vérifiées; les autres restent « À classer ». Disponibilité et stock restent à confirmer. Les prix existants sont conservés sans modification; des écarts relevés entre tarifs locaux et informations publiques nécessitent validation par le propriétaire.
+
+Les packs Homme, Femme et Mixte sont des brouillons : composition, formats et prix sont explicitement « à valider » et l’ajout est désactivé jusqu’à réception de données approuvées.
+
+## Panier et commande
+
+Les articles sont indexés par `productId|format`, ce qui permet de garder deux formats du même parfum séparés. Le panier est local au navigateur. Le numéro WhatsApp configuré reste `212643880485`. Les frais configurés restent 30 DH et la livraison offerte dès 500 DH; ces conditions sont à confirmer commercialement.
+
+## Prototype admin et architecture future
+
+`admin.html` reste un prototype public sans authentification ni persistance; ses données d’exemple sont fictives. Ne pas y saisir de données réelles. Voir `docs/architecture-admin-securisee.md` pour l’architecture proposée avant toute gestion réelle.
 
 ## Publication
 
-Le site est servi par GitHub Pages depuis la branche main, à la racine du dépôt. La page d’accueil est index.html.
-
-## Catalogue et photos
-
-Les noms, notes, formats, prix et liens photo ont été repris du catalogue public de [Mokhliss Fragrance](https://mokhlissfragrance.store/). Les photos restent hébergées sur leur site. Vérifier les prix et la disponibilité auprès du fournisseur avant toute vente. Le prix source de 20 ml pour Le Male Elixir affichait 240 000 DH; ce format est masqué en attendant confirmation.
-
-## Commandes
-
-Le bouton WhatsApp utilise le numéro configuré dans index.html. Les frais affichés sont 30 DH, avec livraison offerte à partir de 500 DH. Vérifier ces conditions avant commercialisation.
-
-## Prototype admin
-
-admin.html est une démonstration publique avec données fictives. Il n’a ni authentification ni base de données et ne doit pas servir à gérer de vraies commandes ou données clients. Une vraie administration demande un backend privé et sécurisé.
+Aucun déploiement n’a été effectué dans ce travail. Le site GitHub Pages reste inchangé jusqu’à autorisation explicite.
