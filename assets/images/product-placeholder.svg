@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="title">
+  <title id="title">Visuel produit à valider — Élixir Pur</title>
+  <defs><radialGradient id="g"><stop stop-color="#23483a"/><stop offset="1" stop-color="#0b1913"/></radialGradient><linearGradient id="gold"><stop stop-color="#f3dfad"/><stop offset=".5" stop-color="#cda75f"/><stop offset="1" stop-color="#f6e8c4"/></linearGradient></defs>
+  <rect width="640" height="640" fill="url(#g)"/>
+  <rect x="182" y="166" width="276" height="324" rx="54" fill="none" stroke="url(#gold)" stroke-width="3" opacity=".8"/>
+  <path d="M260 166v-56h120v56M283 110V72h74v38" fill="none" stroke="url(#gold)" stroke-width="4"/>
+  <text x="320" y="340" text-anchor="middle" fill="#e4c982" font-family="Georgia,serif" font-size="64">ÉP</text>
+  <text x="320" y="405" text-anchor="middle" fill="#f4efe4" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">VISUEL À VALIDER</text>
+</svg>
